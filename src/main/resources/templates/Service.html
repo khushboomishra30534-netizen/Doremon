@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org/">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service</title>
+    <style>
+      .form{
+         margin-bottom: 0;
+         justify-content: center;
+         align-items: center;
+         text-align: center;
+         width: 100%;
+      }
+      .fild{
+     display:block;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    margin: 5rem 0;
+    text-align: center;
+    width: 100%;
+      }
+      .fild, input, textarea{
+         width: 70%;  
+    padding: 2rem;
+    font-size: 1.8rem;
+    /* background-color: #89cdcc; */
+    background-image: url(https://assets.jomlahbazar.com/assets/images/static/About_us_photo_2.webp);
+    border-radius: 2rem;
+    border: 2px solid #414040;
+    margin: 1rem 0;
+    resize: none;
+    align-items: center;
+    text-align: center;
+      }
+      input:hover{
+         
+       box-shadow: 0 0 25px #1f282b 0 0 50px #ece3b2;
+        background-color: #f1ad00;
+    color: #414040;
+    border: 5px solid #f7a706;
+    transform: scale(1.03);
+
+      }
+      textarea:hover{
+         box-shadow: 0 0 25px #1f282b 0 0 50px #ece3b2;
+        background-color: #f1ad00;
+    color: #414040;
+    border: 5px solid #f7a706;
+    transform: scale(1.03);
+
+      }
+      .btn{
+        display: inline-block;
+    padding: 1rem 3rem;
+    background:#bdbdbd;
+    box-shadow: 0 0 25px ;
+    border-radius: 3rem;
+    font-size: 1.8rem;
+    color: black;
+    border: 2px solid transparent;
+    font-weight: 600;
+    transition: 0.3s ease;
+      }
+      .btn:hover{
+       transform: scale(1.05);
+       box-shadow: 0 0 25px #1f282b 0 0 50px #03caa2;
+
+      }
+      
+    </style>
+</head>
+<body>
+     <fieldset>
+    <div class="form">
+      <form action="#" th:action="@{/save}" th:object="${customer1}"
+            method="POST" class="fild">
+        <input type="text" name="name" th:field="*{name}" placeholder="Name">
+        <input type="email" name="email" th:field="*{email}" placeholder="Email">
+       <input type="text" name="Phone_number" th:field="*{Phone_number}" placeholder="Phone Number">
+       <input type="text" name="subject" th:field="*{subject}" placeholder="subject">
+       <textarea type="text" name="msg" id="" cols="30" rows="10" placeholder="Your Message"></textarea>
+        <input type="submit" class="btn">
+      </form>
+    </div>
+  </fieldset>
+</body>
+</html>
